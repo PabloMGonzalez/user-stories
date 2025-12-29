@@ -24,6 +24,10 @@ ${commitsText}
 Reglas:
 - Criteria: EXACTAMENTE 2 items numerados 1) y 2)
 - No agregues nada fuera de esas secciones.
+- No uses palabras genéricas como "rendimiento" o "estabilidad" si no aparecen en commits/archivos.
+- Si aparece "Scanner", "Barcode", "ZXing", "MLKit", "Kiosk" en commits/paths, el título y descripción deben mencionarlo explícitamente.
+- La descripción debe explicar el problema real y el resultado esperado (ej: que el kiosk lea códigos de barra).
+
 `.trim();
 
   return { messages: [{ role: "user", content: prompt }] };
