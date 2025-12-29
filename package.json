@@ -1,0 +1,11 @@
+{
+  "name": "us-cli",
+  "version": "1.0.0",
+  "type": "module",
+  "bin": {
+    "TASK": "./bin/task.mjs"
+  },
+  "dependencies": {
+    "groq-sdk": "^0.17.0"
+  }
+}
