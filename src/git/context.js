@@ -10,7 +10,7 @@ const log = (msg) => console.error(msg);
 
 // Ajustables
 const MAX_FILES_LIST = 4;
-const DIFF_LINES = 10;
+const DIFF_LINES = 60;
 const UNIFIED = 2;
 
 const NOISE_PARTS = [

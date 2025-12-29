@@ -1,33 +1,35 @@
 export function buildTaskPrompt({ topic, n, commitsText }) {
   const prompt = `
-Devolvé SOLO texto plano (sin Markdown, sin JSON).
-Usá EXACTAMENTE este formato y en este orden, sin secciones extra:
+Devolvé SOLO texto plano.
+Usá EXACTAMENTE este formato, con estos encabezados y signos, sin agregar secciones extra:
 
-**TITULO**
-<una línea que empiece con TASK ...>
+TITULO:
+<una línea corta>
 
-**DESCRIPCION**
-<2-4 líneas>
+TASK:
+<una línea que explique la tarea>
 
-**CRITERIA**
+DESCRIPCION:
+<2-4 líneas (pueden ser 2 párrafos), explicando problema real y resultado esperado>
+
+CRITERIA:
 1) <criterio 1 verificable>
 2) <criterio 2 verificable>
 
-**ESFUERZO (horas segun lo leido en el git)**
-<un número: 2, 4, 8 o 16>
+ESFUERZO:
+<X horas>
+
+Reglas estrictas:
+- Criteria: EXACTAMENTE 2 items numerados 1) y 2)
+- ESFUERZO debe ser exactamente una sola línea al final: "ESFUERZO: <2|4|8|16> horas"
+- No escribas nada después de la línea de ESFUERZO.
+- No uses palabras genéricas como "rendimiento" o "estabilidad" si no aparecen en commits/snippet.
+- Si aparecen "Scanner", "Barcode", "ZXing", "MLKit", "Kiosk" en commits/paths/snippet, mencionarlo explícitamente en TASK o DESCRIPCION.
 
 Tema (si aplica): ${topic || "(no especificada)"}
 
 Commits (últimos ${n}):
 ${commitsText}
-
-Reglas:
-- Criteria: EXACTAMENTE 2 items numerados 1) y 2)
-- No agregues nada fuera de esas secciones.
-- No uses palabras genéricas como "rendimiento" o "estabilidad" si no aparecen en commits/archivos.
-- Si aparece "Scanner", "Barcode", "ZXing", "MLKit", "Kiosk" en commits/paths, el título y descripción deben mencionarlo explícitamente.
-- La descripción debe explicar el problema real y el resultado esperado (ej: que el kiosk lea códigos de barra).
-
 `.trim();
 
   return { messages: [{ role: "user", content: prompt }] };
