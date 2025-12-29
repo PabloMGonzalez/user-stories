@@ -1,29 +1,29 @@
 export function buildTaskPrompt({ topic, n, commitsText }) {
   const prompt = `
-Generá un output en Markdown (sin texto extra) con esta estructura EXACTA:
+Devolvé SOLO texto plano (sin Markdown, sin JSON).
+Usá EXACTAMENTE este formato y en este orden, sin secciones extra:
 
-# Título
-<una línea>
+**TITULO**
+<una línea que empiece con TASK ...>
 
-## Descripción
-<2 líneas, claro y orientado a valor>
+**DESCRIPCION**
+<2-4 líneas>
 
-## Criteria
-- [ ] <criterio 1 verificable>
-- [ ] <criterio 2 verificable>
+**CRITERIA**
+1) <criterio 1 verificable>
+2) <criterio 2 verificable>
 
-## Esfuerzo (horas)
-<number>
+**ESFUERZO (horas segun lo leido en el git)**
+<un número: 2, 4, 8 o 16>
 
-Preferencia de tema (si aplica): ${topic || "(no especificada)"}
+Tema (si aplica): ${topic || "(no especificada)"}
 
 Commits (últimos ${n}):
 ${commitsText}
 
 Reglas:
-- El esfuerzo debe ser un número (ej: 2, 4, 8, 16).
-- No incluyas secciones adicionales.
-- No incluyas código.
+- Criteria: EXACTAMENTE 2 items numerados 1) y 2)
+- No agregues nada fuera de esas secciones.
 `.trim();
 
   return { messages: [{ role: "user", content: prompt }] };

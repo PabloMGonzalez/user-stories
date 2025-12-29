@@ -1,23 +1,26 @@
-import fs from "fs";
 import path from "path";
+import {
+  isGitRepo,
+  getRecentCommitsWithFiles,
+  commitsToText,
+} from "./git/context.js";
+import { ollamaChat } from "./providers/ollama.js";
+import { buildTaskPrompt } from "./templates/task.js";
+import { writeTaskTxt } from "./render/text.js";
 
-export function ensureDir(dir) {
-  if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
-}
+export async function runTask({ topic, n, outDir, ollamaHost, model }) {
+  if (!isGitRepo()) throw new Error("No estás en un repo git.");
 
-export function stamp() {
-  const d = new Date();
-  const yyyy = d.getFullYear();
-  const mm = String(d.getMonth() + 1).padStart(2, "0");
-  const dd = String(d.getDate()).padStart(2, "0");
-  const hh = String(d.getHours()).padStart(2, "0");
-  const mi = String(d.getMinutes()).padStart(2, "0");
-  return `${yyyy}${mm}${dd}-${hh}${mi}`;
-}
+  const commits = getRecentCommitsWithFiles(n);
+  const commitsText = commitsToText(commits);
 
-export function writeTaskMd({ outDir, content }) {
-  ensureDir(outDir);
-  const filePath = path.join(outDir, `TASK_${stamp()}.md`);
-  fs.writeFileSync(filePath, content, "utf-8");
-  return filePath;
+  const { messages } = buildTaskPrompt({ topic, n, commitsText });
+
+  const txt = await ollamaChat({ host: ollamaHost, model, messages });
+  if (!txt) throw new Error("Respuesta vacía del modelo.");
+
+  return writeTaskTxt({
+    outDir: path.resolve(outDir),
+    content: txt.trim() + "\n",
+  });
 }
