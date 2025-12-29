@@ -1,0 +1,40 @@
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.log
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Env / secrets (por si algún día)
+.env
+.env.*
+*.key
+secrets/
+config.json
+
+# Build / cache
+dist/
+build/
+out/
+coverage/
+.tmp/
+temp/
+.cache/
+.eslintcache
+*.tsbuildinfo
+
+# Lockfiles (opcional: dejá el que uses)
+# package-lock.json
+# yarn.lock
+# pnpm-lock.yaml
+
+# Generated outputs
+user-stories/
+*.md
