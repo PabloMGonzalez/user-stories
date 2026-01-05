@@ -64,7 +64,7 @@ export async function groqChat({ model, messages }) {
     model,
     messages,
     temperature: 0.2,
-    max_tokens: 250, // salida corta => más rápido y menos límites
+    max_tokens: 600, // salida corta => más rápido y menos límites
   });
   const ms = Date.now() - t0;
 
